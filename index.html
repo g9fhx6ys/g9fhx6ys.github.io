@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9781次元网页版 | 次元文化社区与创作者平台</title>
+<meta name="description" content="9781次元网页版是一个聚焦次元文化的内容社区与创作者平台，汇集动画解析、漫画推荐、游戏资讯与同人创作，9781次元让次元同好在这里发现热爱、交流灵感。">
+<meta name="keywords" content="9781次元网页版,次元文化,动画解析,漫画推荐,同人创作,次元社区">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#3b2fb0">
+<link rel="canonical" href="https://www.9781ciyuan.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "9781次元网页版",
+  "alternateName": "9781次元",
+  "url": "https://www.9781ciyuan.com/",
+  "description": "9781次元网页版是一个聚焦次元文化的内容社区与创作者平台，汇集动画解析、漫画推荐、游戏资讯与同人创作。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "9781次元",
+    "url": "https://www.9781ciyuan.com/",
+    "logo": "https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&w=200&q=60"
+  }
+}
+</script>
+<style>
+  :root{
+    --brand:#3b2fb0;
+    --brand-2:#6a4dff;
+    --brand-3:#ff6b9d;
+    --accent:#18c4c9;
+    --ink:#1c1b2b;
+    --ink-2:#46445e;
+    --line:#e3e1f0;
+    --bg:#f6f5fc;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 8px 28px rgba(59,47,176,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;background:var(--brand);color:#fff;padding:.5rem 1rem;border-radius:8px;z-index:99}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,245,252,.88);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex;align-items:center;gap:1.2rem;padding:.8rem 0}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.1rem;letter-spacing:.5px}
+  .logo .mark{
+    width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2) 55%,var(--brand-3));
+    display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+  }
+  .logo span.b{color:var(--brand)}
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:.35rem;align-items:center}
+  nav.main a{
+    padding:.45rem .8rem;border-radius:10px;font-size:.94rem;color:var(--ink-2);
+    transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:#eae7fb;color:var(--brand);outline:none}
+  .nav-tools{display:flex;gap:.5rem;align-items:center}
+  .btn{
+    border:1px solid transparent;border-radius:10px;padding:.5rem .95rem;font-size:.9rem;
+    cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .2s,background .2s;
+  }
+  .btn:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 5px 16px rgba(59,47,176,.22)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(59,47,176,.30)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--brand)}
+  .btn-ghost:hover{background:#f0eefe}
+  .menu-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;width:42px;height:40px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+  .menu-toggle span{display:block;width:18px;height:2px;background:var(--brand);border-radius:2px;transition:.25s}
+  .menu-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .menu-toggle.open span:nth-child(2){opacity:0}
+  .menu-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.6rem);
+    background:
+      radial-gradient(900px 420px at 88% -10%,rgba(255,107,157,.28),transparent 60%),
+      radial-gradient(760px 420px at 6% 0%,rgba(24,196,201,.22),transparent 62%),
+      linear-gradient(180deg,#f0eefe 0%,var(--bg) 78%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);
+    color:var(--brand);font-size:.82rem;font-weight:700;padding:.32rem .8rem;border-radius:999px;box-shadow:0 3px 10px rgba(59,47,176,.08);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--brand-3);box-shadow:0 0 0 4px rgba(255,107,157,.18)}
+  h1{
+    font-size:clamp(1.85rem,4.4vw,3.05rem);line-height:1.22;letter-spacing:-.5px;
+    margin:1rem 0 .9rem;font-weight:800;
+  }
+  h1 em{font-style:normal;background:linear-gradient(120deg,var(--brand) 10%,var(--brand-3) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--ink-2);font-size:clamp(1rem,1.4vw,1.08rem);max-width:34em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem}
+  .hero-stats strong{display:block;font-size:1.45rem;color:var(--brand);line-height:1.2}
+  .hero-stats small{color:var(--ink-2);font-size:.82rem}
+  .hero-art{position:relative}
+  .hero-art img{border-radius:24px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+  .float-card{
+    position:absolute;background:#fff;border-radius:14px;box-shadow:var(--shadow);
+    padding:.65rem .9rem;font-size:.8rem;font-weight:700;color:var(--brand);border:1px solid var(--line);
+    animation:bob 5s ease-in-out infinite;
+  }
+  .float-card.a{left:-14px;top:16%}
+  .float-card.b{right:-10px;bottom:14%;animation-delay:1.2s;color:#b9335f}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+  /* sections */
+  section{padding:clamp(2.6rem,5.5vw,4.2rem) 0}
+  .sec-head{max-width:44rem;margin-bottom:2rem}
+  .eyebrow{color:var(--brand-2);font-weight:800;font-size:.8rem;letter-spacing:2px;text-transform:uppercase}
+  h2{font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.3;margin:.45rem 0 .7rem;font-weight:800}
+  .sec-head p{color:var(--ink-2)}
+
+  /* filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.6rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    border-radius:999px;padding:.42rem 1rem;font-size:.86rem;cursor:pointer;font-family:inherit;
+    transition:.2s;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand)}
+  .chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 5px 14px rgba(59,47,176,.22)}
+  .search-box{margin-left:auto;position:relative}
+  .search-box input{
+    font-family:inherit;font-size:.88rem;padding:.5rem 1rem .5rem 2.1rem;border-radius:999px;
+    border:1px solid var(--line);background:#fff;width:min(240px,60vw);color:var(--ink);
+  }
+  .search-box input:focus{outline:2px solid var(--brand-2);outline-offset:1px}
+  .search-box::before{
+    content:"⌕";position:absolute;left:.75rem;top:50%;transform:translateY(-52%);color:var(--brand-2);font-size:1rem;
+  }
+
+  /* grid cards */
+  .grid{display:grid;gap:1.3rem;grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d5cffa}
+  .card:focus-within{outline:2px solid var(--brand-2);outline-offset:2px}
+  .thumb{position:relative;overflow:hidden;background:#eae7fb}
+  .thumb img{aspect-ratio:16/10;object-fit:cover;transition:transform .4s ease;width:100%}
+  .card:hover .thumb img{transform:scale(1.05)}
+  .tag{
+    position:absolute;left:.7rem;top:.7rem;background:rgba(28,27,43,.78);color:#fff;
+    font-size:.72rem;padding:.2rem .6rem;border-radius:999px;backdrop-filter:blur(4px);
+  }
+  .card-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+  .card-body h3{font-size:1.04rem;line-height:1.45}
+  .card-body p{font-size:.88rem;color:var(--ink-2);flex:1}
+  .card-meta{display:flex;align-items:center;gap:.6rem;font-size:.78rem;color:#817ea0;border-top:1px dashed var(--line);padding-top:.7rem}
+  .icon-btn{
+    background:transparent;border:none;cursor:pointer;font-family:inherit;font-size:.8rem;
+    color:#817ea0;display:inline-flex;align-items:center;gap:.28rem;padding:.15rem .3rem;border-radius:7px;transition:.18s;
+  }
+  .icon-btn:hover{background:#f0eefe;color:var(--brand)}
+  .icon-btn:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+  .icon-btn.active{color:var(--brand-3);font-weight:700}
+  .icon-btn.saved{color:var(--brand);font-weight:700}
+  .push-right{margin-left:auto}
+  .empty-note{grid-column:1/-1;padding:2.4rem 1rem;text-align:center;color:#817ea0;background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+  /* about split */
+  .split{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+  .split img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+  .feature-list{display:grid;gap:1rem;margin-top:1.5rem}
+  .feature{display:flex;gap:.9rem;align-items:flex-start}
+  .feature .fi{
+    flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:#eae7fb;color:var(--brand);font-weight:800;font-size:.95rem;
+  }
+  .feature h3{font-size:1rem;margin-bottom:.15rem}
+  .feature p{font-size:.88rem;color:var(--ink-2)}
+
+  /* timeline / news */
+  .news-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem;align-items:start}
+  .news-list{display:grid;gap:.9rem}
+  .news-item{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;
+    display:flex;gap:1rem;align-items:flex-start;transition:.2s;
+  }
+  .news-item:hover{border-color:#d5cffa;box-shadow:0 6px 18px rgba(59,47,176,.08)}
+  .news-date{
+    flex:0 0 auto;text-align:center;background:#f0eefe;border-radius:10px;padding:.35rem .6rem;color:var(--brand);
+  }
+  .news-date b{display:block;font-size:1.05rem;line-height:1.1}
+  .news-date small{font-size:.68rem;color:var(--brand-2)}
+  .news-item h3{font-size:.98rem;margin-bottom:.2rem}
+  .news-item p{font-size:.86rem;color:var(--ink-2)}
+  .side-card{background:linear-gradient(160deg,#3b2fb0,#6a4dff 70%,#8f7bff);color:#fff;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow)}
+  .side-card h3{font-size:1.1rem;margin-bottom:.5rem}
+  .side-card p{font-size:.88rem;color:#ddd8ff;margin-bottom:1rem}
+  .side-card .btn-primary{background:#fff;color:var(--brand);box-shadow:none}
+  .side-card .btn-primary:hover{background:#f0eefe}
+  .side-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+  .side-tags span{font-size:.75rem;background:rgba(255,255,255,.16);padding:.22rem .62rem;border-radius:999px}
+
+  /* FAQ */
+  .faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+  .faq{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;font-family:inherit;cursor:pointer;
+    padding:1rem 1.15rem;font-size:.98rem;font-weight:700;color:var(--ink);
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  .faq-q:hover{color:var(--brand)}
+  .faq-q:focus-visible{outline:2px solid var(--brand-2);outline-offset:-2px}
+  .faq-q .plus{transition:transform .25s;color:var(--brand-2);font-size:1.2rem;flex:0 0 auto}
+  .faq.open .faq-q .plus{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;padding:0 1.15rem;color:var(--ink-2);font-size:.9rem}
+  .faq.open .faq-a{max-height:320px;padding:0 1.15rem 1.1rem}
+
+  /* CTA */
+  .cta{
+    background:
+      radial-gradient(600px 300px at 12% 0%,rgba(255,107,157,.30),transparent 60%),
+      radial-gradient(600px 300px at 92% 100%,rgba(24,196,201,.24),transparent 60%),
+      linear-gradient(135deg,#2c2390,#3b2fb0 55%,#6a4dff);
+    color:#fff;border-radius:24px;padding:clamp(1.8rem,4.5vw,3rem);text-align:center;box-shadow:var(--shadow);
+  }
+  .cta h2{color:#fff}
+  .cta p{color:#dcd7ff;max-width:38rem;margin:0 auto 1.5rem}
+  .cta .btn-primary{background:#fff;color:var(--brand)}
+  .cta .btn-ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+  .cta .btn-ghost:hover{background:rgba(255,255,255,.14)}
+
+  /* footer */
+  footer{background:#1c1b2b;color:#b9b6cf;margin-top:clamp(2rem,5vw,3.4rem);padding:clamp(2rem,4vw,3rem) 0 1.6rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:.8rem}
+  footer a{color:#b9b6cf;font-size:.87rem;display:block;padding:.2rem 0;transition:color .2s}
+  footer a:hover{color:#fff}
+  footer .brand-note{font-size:.86rem;max-width:22rem;color:#9a97b6}
+  .foot-bottom{border-top:1px solid #2c2b40;margin-top:2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.8rem;color:#86839f}
+
+  /* toast & modal */
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+    background:#1c1b2b;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.88rem;
+    opacity:0;pointer-events:none;transition:.28s;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.24);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(28,27,43,.55);backdrop-filter:blur(3px);
+    display:none;place-items:center;z-index:80;padding:1rem;
+  }
+  .modal-mask.show{display:grid}
+  .modal{
+    background:#fff;border-radius:18px;max-width:440px;width:100%;padding:1.6rem;
+    box-shadow:0 24px 60px rgba(0,0,0,.3);
+  }
+  .modal h3{font-size:1.15rem;margin-bottom:.5rem}
+  .modal p{font-size:.9rem;color:var(--ink-2);margin-bottom:1.1rem}
+  .modal label{display:block;font-size:.82rem;color:var(--ink-2);margin-bottom:.3rem}
+  .modal input,.modal textarea{
+    width:100%;font-family:inherit;font-size:.9rem;padding:.55rem .75rem;border:1px solid var(--line);
+    border-radius:10px;margin-bottom:.85rem;background:#faf9ff;color:var(--ink);
+  }
+  .modal input:focus,.modal textarea:focus{outline:2px solid var(--brand-2);outline-offset:1px}
+  .modal-actions{display:flex;gap:.6rem;justify-content:flex-end}
+  #toTop{
+    position:fixed;right:1.3rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;
+    border:none;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+    cursor:pointer;font-size:1.1rem;box-shadow:0 8px 22px rgba(59,47,176,.35);
+    opacity:0;pointer-events:none;transition:.3s;z-index:60;
+  }
+  #toTop.show{opacity:1;pointer-events:auto}
+  #toTop:hover{transform:translateY(-3px)}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .news-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-art{order:-1}
+    .split{grid-template-columns:1fr}
+    .faq-grid{grid-template-columns:1fr}
+    .menu-toggle{display:flex}
+    nav.main{
+      position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:0 18px 30px rgba(59,47,176,.10);
+      max-height:0;overflow:hidden;transition:max-height .3s ease;
+    }
+    nav.main.open{max-height:420px}
+    nav.main ul{flex-direction:column;align-items:stretch;padding:.7rem;gap:.15rem}
+    nav.main a{display:block;padding:.7rem .9rem}
+    .navbar{position:relative;flex-wrap:wrap}
+    .nav-tools .btn-ghost{display:none}
+    .search-box{margin-left:0;width:100%;margin-top:.7rem}
+    .search-box input{width:100%}
+    .filter-bar{gap:.45rem}
+  }
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-stats{gap:1.1rem}
+    .float-card{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="9781次元网页版首页">
+      <span class="mark" aria-hidden="true">9781</span>
+      <span class="b">9781次元</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#discover">内容发现</a></li>
+        <li><a href="#about">平台介绍</a></li>
+        <li><a href="#news">次元资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="btn btn-ghost" id="shareBtn" type="button">分享本站</button>
+      <button class="btn btn-primary" id="postBtn" type="button">投稿入口</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot" aria-hidden="true"></span>次元文化 · 创作者友好社区</span>
+        <h1>9781次元网页版</h1>
+        <p class="lead">9781次元网页版是一个聚焦次元文化的内容社区与创作者平台。我们把动画解析、漫画推荐、游戏资讯与同人创作放在同一个清爽的网页空间里，让每一次浏览都能遇见同好，也让每一份热爱被认真记录。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#discover">开始探索内容</a>
+          <button class="btn btn-ghost" id="postBtn2" type="button">成为创作者</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12.6万+</strong><small>次元内容条目</small></div>
+          <div><strong>3.8万</strong><small>活跃创作者</small></div>
+          <div><strong>96%</strong><small>读者正向反馈</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&w=900&q=70"
+             alt="9781次元网页版社区页面上展示的次元文化插画与内容卡片" width="900" height="675" loading="eager">
+        <div class="float-card a">今日新增 218 篇解析</div>
+        <div class="float-card b">同人创作专栏上线</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="discover">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Discover</p>
+        <h2>按兴趣筛选你的次元内容</h2>
+        <p>从动画解析到漫画推荐，从游戏资讯到同人创作，9781次元网页版用标签与关键词把内容整理得更有脉络。输入关键词即可实时过滤下方内容卡片。</p>
+      </div>
+      <div class="filter-bar">
+        <button class="chip" data-cat="全部" aria-pressed="true">全部</button>
+        <button class="chip" data-cat="动画解析" aria-pressed="false">动画解析</button>
+        <button class="chip" data-cat="漫画推荐" aria-pressed="false">漫画推荐</button>
+        <button class="chip" data-cat="游戏资讯" aria-pressed="false">游戏资讯</button>
+        <button class="chip" data-cat="同人创作" aria-pressed="false">同人创作</button>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="搜索关键词，如 分镜 / 世界观" aria-label="搜索次元内容">
+        </div>
+      </div>
+      <div class="grid" id="cardGrid">
+        <article class="card" data-cat="动画解析" data-keys="分镜 叙事 世界观 动画解析">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=700&q=60" alt="动画分镜手稿与角色设定图，用于次元动画解析内容" loading="lazy" width="700" height="438">
+            <span class="tag">动画解析</span>
+          </div>
+          <div class="card-body">
+            <h3>一集动画的分镜是如何被设计出来的</h3>
+            <p>从脚本拆解到绘柄统一，梳理次元动画中分镜节奏与情绪递进的处理方式，帮助新观众读懂镜头语言。</p>
+            <div class="card-meta">
+              <button class="icon-btn like" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="num">128</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false"><span class="bm" aria-hidden="true">☆</span><span class="stext">收藏</span></button>
+              <span class="push-right">林见野</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="漫画推荐" data-keys="漫画 分镜 推荐 黑白 叙事">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?auto=format&fit=crop&w=700&q=60" alt="漫画书页与黑白线稿特写，对应9781次元漫画推荐栏目" loading="lazy" width="700" height="438">
+            <span class="tag">漫画推荐</span>
+          </div>
+          <div class="card-body">
+            <h3>五部值得反复读的叙事型黑白漫画</h3>
+            <p>它们不靠华丽网点取胜，而是用克制的线条和留白讲述情绪。适合喜欢慢读、重视故事层次的读者。</p>
+            <div class="card-meta">
+              <button class="icon-btn like" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="num">96</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false"><span class="bm" aria-hidden="true">☆</span><span class="stext">收藏</span></button>
+              <span class="push-right">南屿</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="游戏资讯" data-keys="游戏 剧情 世界观 独立游戏 资讯">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=60" alt="次元游戏场景与角色立绘展示，介绍游戏剧情与世界观" loading="lazy" width="700" height="438">
+            <span class="tag">游戏资讯</span>
+          </div>
+          <div class="card-body">
+            <h3>年度叙事向游戏观察：剧情如何留住玩家</h3>
+            <p>当玩法趋同，世界观与角色弧光成为差异化关键。盘点本年度讨论度较高的叙事设计，并拆解其节奏安排。</p>
+            <div class="card-meta">
+              <button class="icon-btn like" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="num">211</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false"><span class="bm" aria-hidden="true">☆</span><span class="stext">收藏</span></button>
+              <span class="push-right">程一川</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="同人创作" data-keys="同人 创作 角色 插画 设定">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=60" alt="同人创作插画工作台与数位板绘画场景" loading="lazy" width="700" height="438">
+            <span class="tag">同人创作</span>
+          </div>
+          <div class="card-body">
+            <h3>同人角色设定集：从一句话到完整人物</h3>
+            <p>给出可落地的人物设定方法，包含目标、缺陷、口头习惯与视觉符号，让原创角色在故事中真正立起来。</p>
+            <div class="card-meta">
+              <button class="icon-btn like" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="num">174</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false"><span class="bm" aria-hidden="true">☆</span><span class="stext">收藏</span></button>
+              <span class="push-right">许小满</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="动画解析" data-keys="动画 配乐 声音 演出 解析">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=60" alt="动画配乐录音与音效制作场景，用于次元动画演出解析" loading="lazy" width="700" height="438">
+            <span class="tag">动画解析</span>
+          </div>
+          <div class="card-body">
+            <h3>配乐如何推高一场戏的情绪落点</h3>
+            <p>解析主题旋律在关键场景中的变奏手法，以及静音段落如何制造呼吸感，让观众记住角色的瞬间。</p>
+            <div class="card-meta">
+              <button class="icon-btn like" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="num">143</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false"><span class="bm" aria-hidden="true">☆</span><span class="stext">收藏</span></button>
+              <span class="push-right">林见野</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="漫画推荐" data-keys="漫画 题材 清单 推荐 新人">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=700&q=60" alt="书架上的漫画与画集陈列，适合漫画推荐类内容配图" loading="lazy" width="700" height="438">
+            <span class="tag">漫画推荐</span>
+          </div>
+          <div class="card-body">
+            <h3>入门漫画清单：六种题材各选一部</h3>
+            <p>面向刚接触漫画的读者，从题材、篇幅与阅读难度三个维度给出友好选择，避免一上来就劝退。</p>
+            <div class="card-meta">
+              <button class="icon-btn like" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="num">88</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false"><span class="bm" aria-hidden="true">☆</span><span class="stext">收藏</span></button>
+              <span class="push-right">南屿</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="游戏资讯" data-keys="游戏 美术 立绘 资讯 制作">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=60" alt="复古掌机与像素游戏画面，对应次元游戏美术资讯" loading="lazy" width="700" height="438">
+            <span class="tag">游戏资讯</span>
+          </div>
+          <div class="card-body">
+            <h3>像素美术回潮：小体量游戏的美学选择</h3>
+            <p>像素并非妥协，而是一套成熟的视觉语言。看看近期小体量作品如何用有限色板做出辨识度。</p>
+            <div class="card-meta">
+              <button class="icon-btn like" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="num">132</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false"><span class="bm" aria-hidden="true">☆</span><span class="stext">收藏</span></button>
+              <span class="push-right">程一川</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="同人创作" data-keys="同人 排版 画册 创作 印刷">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=60" alt="同人画册排版与印刷样张，展示创作出版流程" loading="lazy" width="700" height="438">
+            <span class="tag">同人创作</span>
+          </div>
+          <div class="card-body">
+            <h3>同人画册自出版：排版与印刷避坑指南</h3>
+            <p>从出血位、纸张开本到色彩校对，整理一份可照着操作的流程清单，让第一次出本不再踩坑。</p>
+            <div class="card-meta">
+              <button class="icon-btn like" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="num">119</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false"><span class="bm" aria-hidden="true">☆</span><span class="stext">收藏</span></button>
+              <span class="push-right">许小满</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="动画解析" data-keys="动画 角色 成长 剧情 解析">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?auto=format&fit=crop&w=700&q=60" alt="动画角色关系图与剧情走向分析手稿" loading="lazy" width="700" height="438">
+            <span class="tag">动画解析</span>
+          </div>
+          <div class="card-body">
+            <h3>角色成长弧线：从缺陷到选择的三步法</h3>
+            <p>一个让观众信服的角色转变，往往只差三次关键选择。拆解动画中高口碑角色的成长结构。</p>
+            <div class="card-meta">
+              <button class="icon-btn like" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="num">157</span></button>
+              <button class="icon-btn save" type="button" aria-pressed="false"><span class="bm" aria-hidden="true">☆</span><span class="stext">收藏</span></button>
+              <span class="push-right">江映</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap split">
+      <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?auto=format&fit=crop&w=900&q=70"
+           alt="9781次元网页版团队在明亮工作室中进行内容策划与创作讨论" loading="lazy" width="900" height="720">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>一个把内容质量放在首位的次元社区</h2>
+        <p>9781次元网页版从建立之初就坚持一件事：让次元内容更好读。我们不追求堆量的信息流，而是希望每一篇解析、每一份推荐、每一次同人分享都有清晰的表达与可用的信息。</p>
+        <div class="feature-list">
+          <div class="feature">
+            <div class="fi" aria-hidden="true">编</div>
+            <div>
+              <h3>编辑精选机制</h3>
+              <p>每周由编辑团队从社区投稿中挑选值得反复阅读的内容，标注阅读难度与推荐理由，帮助读者快速判断是否适合自己。</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="fi" aria-hidden="true">创</div>
+            <div>
+              <h3>创作者成长路径</h3>
+              <p>从选题、结构到配图规范，提供可复用的写作模板与反馈通道，新作者也能在几篇内容内找到自己的节奏。</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="fi" aria-hidden="true">友</div>
+            <div>
+              <h3>友善讨论氛围</h3>
+              <p>评论区鼓励补充信息与不同视角，对剧透、搬运与引战内容设有明确规范，让讨论回到内容本身。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Newsroom</p>
+        <h2>次元资讯与社区动态</h2>
+        <p>平台更新、活动预告与编辑手记，集中呈现9781次元网页版近期正在发生的事。</p>
+      </div>
+      <div class="news-grid">
+        <div class="news-list">
+          <div class="news-item">
+            <div class="news-date"><b>12/02</b><small>更新</small></div>
+            <div>
+              <h3>内容标签体系升级，检索更精准</h3>
+              <p>新增「叙事结构」「美术风格」两个维度标签，配合既有题材标签，让读者在筛选动画解析与漫画推荐时更容易定位想要的内容。</p>
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-date"><b>11/28</b><small>活动</small></div>
+            <div>
+              <h3>冬季同人创作征集开启</h3>
+              <p>以「角色的一天」为题，面向全体创作者征集短篇图文与插画作品。入选作品将在首页专区展示，并获得编辑点评与创作资源包。</p>
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-date"><b>11/21</b><small>手记</small></div>
+            <div>
+              <h3>编辑手记：我们如何挑选一部推荐漫画</h3>
+              <p>除了完成度与画技，我们更看重作品是否有明确的表达意图。本文公开了内部评审表的四个维度，以及常见落选原因。</p>
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-date"><b>11/15</b><small>更新</small></div>
+            <div>
+              <h3>网页版阅读模式优化，长文更舒适</h3>
+              <p>调整正文字号与行距的响应式区间，并优化目录定位，读者在移动端阅读长篇动画解析时不再频繁缩放页面。</p>
+            </div>
+          </div>
+        </div>
+        <aside class="side-card">
+          <h3>热门探索方向</h3>
+          <p>这些关键词近期在社区里被频繁讨论，适合作为你下一次阅读或创作的起点。</p>
+          <div class="side-tags">
+            <span>分镜语言</span>
+            <span>世界观构建</span>
+            <span>角色弧光</span>
+            <span>同人排版</span>
+            <span>像素美术</span>
+            <span>配乐情绪</span>
+            <span>短篇叙事</span>
+            <span>画册印刷</span>
+          </div>
+          <div style="margin-top:1.3rem">
+            <button class="btn btn-primary" id="copyBtn" type="button">复制本站链接</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>关于9781次元网页版的常见问题</h2>
+        <p>阅读与创作过程中最常见的疑问，整理如下。点击问题即可展开查看回答。</p>
+      </div>
+      <div class="faq-grid">
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">9781次元网页版需要注册才能阅读吗？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>大部分内容可以直接阅读，无需注册。收藏、点赞与投稿等互动功能需要在网页版完成登录后使用，登录状态会与个人收藏夹同步。</p></div>
+        </div>
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">投稿对题材和篇幅有要求吗？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>只要是围绕次元文化的原创内容都欢迎，包括动画解析、漫画推荐、游戏观察与同人创作。图文类建议 800 字以上并配有明确的配图说明，短篇作品请在投稿时注明体裁。</p></div>
+        </div>
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">网站会在移动端适配吗？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>会。9781次元网页版采用响应式布局，针对手机、平板与桌面分别优化排版与导航，长文阅读与筛选操作在移动端同样顺手。</p></div>
+        </div>
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">如何申请成为编辑推荐的作者？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>持续发布三篇以上高质量内容后，可在投稿入口提交作者认证申请，并附上个人创作方向说明。编辑团队会在一周内给出反馈与改进建议。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="cta">
+        <h2>把你的次元热爱，写成被看见的内容</h2>
+        <p>无论你是第一次写动画解析，还是已经积累了厚厚一叠同人画稿，9781次元网页版都为你准备了清晰的发布路径与友善的读者反馈。现在就开始你的第一篇内容。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <button class="btn btn-primary" id="postBtn3" type="button">立即投稿</button>
+          <button class="btn btn-ghost" id="reportBtn" type="button">问题反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:.7rem">
+          <span class="mark" aria-hidden="true">9781</span>
+          <span style="color:#fff">9781次元网页版</span>
+        </div>
+        <p class="brand-note">聚焦次元文化的内容社区与创作者平台，记录动画解析、漫画推荐、游戏资讯与同人创作的每一次认真表达。</p>
+      </div>
+      <div>
+        <h4>内容板块</h4>
+        <a href="#discover">动画解析</a>
+        <a href="#discover">漫画推荐</a>
+        <a href="#discover">游戏资讯</a>
+        <a href="#discover">同人创作</a>
+      </div>
+      <div>
+        <h4>关于平台</h4>
+        <a href="#about">平台介绍</a>
+        <a href="#news">社区动态</a>
+        <a href="#faq">常见问题</a>
+        <a href="#join">投稿入口</a>
+      </div>
+      <div>
+        <h4>联系与反馈</h4>
+        <a href="#join">内容纠错</a>
+        <a href="#join">创作者认证</a>
+        <a href="#join">合作咨询</a>
+        <a href="#top">回到顶部</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 9781次元网页版 · 保留所有权利</span>
+      <span>内容由社区创作者共同贡献</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+  <div class="modal">
+    <h3 id="postTitle">投稿入口</h3>
+    <p>填写基本信息，编辑团队会尽快与你联系。当前页面仅作前端演示，不会真实提交。</p>
+    <label for="postName">作者昵称</label>
+    <input id="postName" type="text" placeholder="如：林见野">
+    <label for="postTopic">内容方向</label>
+    <input id="postTopic" type="text" placeholder="如：动画分镜解析">
+    <label for="postMsg">简要说明</label>
+    <textarea id="postMsg" rows="3" placeholder="介绍你的选题与创作计划"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" data-close="postModal">取消</button>
+      <button class="btn btn-primary" type="button" id="submitPost">提交</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <h3 id="reportTitle">问题反馈</h3>
+    <p>发现内容错误或体验问题？请简单描述，我们会逐条核对处理。</p>
+    <label for="reportText">反馈内容</label>
+    <textarea id="reportText" rows="3" placeholder="请描述你遇到的问题"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" data-close="reportModal">取消</button>
+      <button class="btn btn-primary" type="button" id="submitReport">提交反馈</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* mobile nav */
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 860){
+      mainNav.classList.remove('open');
+      menuToggle.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* category filter + live search */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('searchInput');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var grid = document.getElementById('cardGrid');
+  var emptyNote = document.createElement('div');
+  emptyNote.className = 'empty-note';
+  emptyNote.textContent = '没有找到匹配的内容，试试其他关键词或切换分类。';
+
+  var activeCat = '全部';
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catMatch = activeCat === '全部' || card.getAttribute('data-cat') === activeCat;
+      var text = (card.textContent + ' ' + (card.getAttribute('data-keys') || '')).toLowerCase();
+      var keyMatch = !q || text.indexOf(q) !== -1;
+      var ok = catMatch && keyMatch;
+      card.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    if(visible === 0){
+      if(!emptyNote.parentNode) grid.appendChild(emptyNote);
+    } else if(emptyNote.parentNode){
+      emptyNote.parentNode.removeChild(emptyNote);
+    }
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* like */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var heart = btn.querySelector('.heart');
+      var active = btn.classList.toggle('active');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      numEl.textContent = active ? n + 1 : Math.max(0, n - 1);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      heart.textContent = active ? '♥' : '♡';
+      showToast(active ? '已点赞，感谢你的喜欢' : '已取消点赞');
+    });
+  });
+
+  /* save */
+  document.querySelectorAll('.icon-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.querySelector('.bm').textContent = saved ? '★' : '☆';
+      btn.querySelector('.stext').textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* faq */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var faq = q.parentNode;
+      var open = faq.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* modals */
+  function openModal(id){
+    var m = document.getElementById(id);
+    if(m) m.classList.add('show');
+  }
+  function closeModal(id){
+    var m = document.getElementById(id);
+    if(m) m.classList.remove('show');
+  }
+  ['postBtn','postBtn2','postBtn3'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener('click', function(){ openModal('postModal'); });
+  });
+  var reportBtn = document.getElementById('reportBtn');
+  if(reportBtn) reportBtn.addEventListener('click', function(){ openModal('reportModal'); });
+  document.querySelectorAll('[data-close]').forEach(function(btn){
+    btn.addEventListener('click', function(){ closeModal(btn.getAttribute('data-close')); });
+  });
+  document.querySelectorAll('.modal-mask').forEach(function(mask){
+    mask.addEventListener('click', function(e){
+      if(e.target === mask) mask.classList.remove('show');
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.modal-mask.show').forEach(function(m){ m.classList.remove('show'); });
+    }
+  });
+  document.getElementById('submitPost').addEventListener('click', function(){
+    closeModal('postModal');
+    showToast('投稿信息已记录，编辑团队将尽快联系你');
+  });
+  document.getElementById('submitReport').addEventListener('click', function(){
+    closeModal('reportModal');
+    showToast('反馈已提交，感谢你的帮助');
+  });
+
+  /* copy link */
+  var copyBtn = document.getElementById('copyBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      function done(){ showToast('链接已复制，欢迎分享给同好'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+      } else {
+        showToast('请手动复制地址栏链接');
+      }
+    });
+  }
+
+  /* share */
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var shareData = { title:'9781次元网页版', text:'聚焦次元文化的内容社区与创作者平台', url: window.location.href };
+      if(navigator.share){
+        navigator.share(shareData).catch(function(){});
+      } else {
+        showToast('分享链接：' + window.location.href);
+      }
+    });
+  }
+
+  /* back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
